@@ -22,6 +22,19 @@ A Spring Boot backend service for an online school management system designed to
 
 ## Getting Started
 
+## Git and GitHub Foundations Lab
+
+This repository includes practice work for learning the Git and GitHub workflow.
+
+### Skills Practiced
+
+- Creating and switching to a feature branch
+- Updating `.gitignore`
+- Editing Markdown documentation
+- Staging and committing changes
+- Pushing a branch to GitHub
+- Opening and merging a pull request
+
 ### Prerequisites
 
 - Java 25 or higher
