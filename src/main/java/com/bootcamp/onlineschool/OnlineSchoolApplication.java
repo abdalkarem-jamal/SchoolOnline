@@ -1,6 +1,8 @@
 package com.bootcamp.onlineschool;
 
+import com.bootcamp.onlineschool.model.Course;
 import com.bootcamp.onlineschool.model.Student;
+import com.bootcamp.onlineschool.model.StudentAlreadyEnrolledException;
 
 /**
  * Lab 1: Java Fundamentals
@@ -42,5 +44,17 @@ public class OnlineSchoolApplication {
         
         // Count students
         System.out.println("\nTotal students: " + registry.getStudentCount());
+
+        // try the custom exception
+        Course course = new Course("CSE101", 3, "Introduction to Computer Science");
+        try{
+            course.enrollStudent(student1);
+            course.enrollStudent(student1);
+        } catch (StudentAlreadyEnrolledException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+
+        
     }
 }

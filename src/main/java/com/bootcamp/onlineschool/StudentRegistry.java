@@ -1,6 +1,8 @@
 package com.bootcamp.onlineschool;
 
 import com.bootcamp.onlineschool.model.Student;
+import com.bootcamp.onlineschool.model.StudentAlreadyEnrolledException;
+
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -15,6 +17,7 @@ import java.util.stream.Collectors;
 public class StudentRegistry {
     private List<Student> students;
     private Map<String, Student> studentMap;
+
     
     public StudentRegistry() {
         this.students = new ArrayList<>();
@@ -23,6 +26,7 @@ public class StudentRegistry {
     
     /**
      * Add a student to the registry
+     * 
      */
     public void addStudent(Student student) {
         if (student == null) {
@@ -30,6 +34,10 @@ public class StudentRegistry {
         }
         if (!student.isValidEmail()) {
             throw new IllegalArgumentException("Invalid email format");
+        }
+        if(student.getName().length()<3 || student.getName().substring(0,2) != "STU")
+        {
+            throw new IllegalArgumentException("Invalid student ID format");
         }
         students.add(student);
         studentMap.put(student.getStudentId(), student);
