@@ -1,5 +1,5 @@
 package com.bootcamp.onlineschool.model;
-
+import java.util.Comparator;
 import java.util.Objects;
 
 /**
@@ -96,25 +96,9 @@ public class Student implements Comparable<Student> {
 
     @Override
     public int compareTo(Student other) {
-        if (this.gpa < other.gpa) {
-            return -1;
-        } else if (this.gpa > other.gpa) {
-            return 1;
-        } else {
-            if (this.name.compareTo(other.name) < 0) {
-                return -1;
-            } else if (this.name.compareTo(other.name) > 0) {
-                return 1;
-            } else {
-                if (this.studentId.compareTo(other.studentId) < 0) {
-                    return -1;
-                } else if (this.studentId.compareTo(other.studentId) > 0) {
-                    return 1;
-                } else {
-                    return 0;
-                }
-            }
-        }
-        
+        return Comparator.comparingDouble((Student s) -> s.getGpa())
+        .thenComparing(s -> s.getName())
+        .thenComparing(s -> s.getStudentId())
+        .compare(this, other);
     }
 }

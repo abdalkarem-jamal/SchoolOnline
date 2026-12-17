@@ -53,8 +53,5 @@ public class OnlineSchoolApplication {
         } catch (StudentAlreadyEnrolledException e) {
             System.out.println("Error: " + e.getMessage());
         }
-
-
-        
     }
 }

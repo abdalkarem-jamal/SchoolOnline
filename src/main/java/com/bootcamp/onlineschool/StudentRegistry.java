@@ -4,6 +4,7 @@ import com.bootcamp.onlineschool.model.Student;
 import com.bootcamp.onlineschool.model.StudentAlreadyEnrolledException;
 
 import java.util.*;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 /**
@@ -18,12 +19,11 @@ public class StudentRegistry {
     private List<Student> students;
     private Map<String, Student> studentMap;
 
-    
     public StudentRegistry() {
         this.students = new ArrayList<>();
         this.studentMap = new HashMap<>();
     }
-    
+
     /**
      * Add a student to the registry
      * 
@@ -35,14 +35,13 @@ public class StudentRegistry {
         if (!student.isValidEmail()) {
             throw new IllegalArgumentException("Invalid email format");
         }
-        if(student.getName().length()<3 || student.getName().substring(0,2) != "STU")
-        {
+        if (student.getName().length() < 3 || student.getName().substring(0, 2) != "STU") {
             throw new IllegalArgumentException("Invalid student ID format");
         }
         students.add(student);
         studentMap.put(student.getStudentId(), student);
     }
-    
+
     /**
      * Remove a student by ID
      */
@@ -54,14 +53,14 @@ public class StudentRegistry {
         }
         return false;
     }
-    
+
     /**
      * Find a student by ID
      */
     public Student findStudentById(String studentId) {
         return studentMap.get(studentId);
     }
-    
+
     /**
      * Find students by name (partial match)
      */
@@ -70,7 +69,7 @@ public class StudentRegistry {
                 .filter(s -> s.getName().toLowerCase().contains(name.toLowerCase()))
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get all students sorted by name
      */
@@ -79,7 +78,7 @@ public class StudentRegistry {
                 .sorted(Comparator.comparing(Student::getName))
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get all students sorted by GPA (descending)
      */
@@ -88,13 +87,35 @@ public class StudentRegistry {
                 .sorted(Comparator.comparingDouble(Student::getGpa).reversed())
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get students with GPA above threshold
      */
     public List<Student> getStudentsWithHighGpa(double threshold) {
         return students.stream()
                 .filter(s -> s.getGpa() >= threshold)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Get students with GPA under threshold
+     */
+
+    public List<Student> getStudentsWithLowGpa(double threshold) {
+        return students.stream()
+        .filter(s -> s.getGpa() < threshold)
+        .collect(Collectors.toList());
+
+    }
+
+
+    /**
+     * Get first 10 students with higher GPA
+     */
+    public List<Student> getTop10StudentsByGpa() {
+        return students.stream()
+                .sorted(Comparator.comparingDouble(Student::getGpa).reversed())
+                .limit(10)
                 .collect(Collectors.toList());
     }
     
@@ -108,14 +129,14 @@ public class StudentRegistry {
         }
         students.forEach(System.out::println);
     }
-    
+
     /**
      * Get total number of students
      */
     public int getStudentCount() {
         return students.size();
     }
-    
+
     /**
      * Get average GPA
      */
@@ -128,7 +149,7 @@ public class StudentRegistry {
                 .average()
                 .orElse(0.0);
     }
-    
+
     /**
      * Clear all students
      */
